@@ -1,0 +1,13 @@
+__pycache__
+ros2-venv
+.venv
+node_modules
+dist
+.DS_Store
+server/public
+vite.config.ts.*
+*.tar.gz
+waypoint_prompt.txt
+*.bat
+*.sh
+command.txt

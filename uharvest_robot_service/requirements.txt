@@ -1,0 +1,22 @@
+# FastAPI and web server
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic==2.5.0
+python-multipart==0.0.6
+numpy
+# ROS2 dependencies
+rclpy
+std_msgs
+geometry_msgs
+nav_msgs
+sensor_msgs
+tf2_ros
+tf2_geometry_msgs
+nav2_msgs
+
+# Utility libraries
+asyncio-compat
+python-dotenv==1.0.0
+logging
+typing-extensions
+requests==2.31.0

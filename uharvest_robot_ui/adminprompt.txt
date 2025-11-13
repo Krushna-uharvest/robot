@@ -1,0 +1,106 @@
+Design Theme/Colors:
+Primary Colors: White, Black, Yellow #ffb600, Green #1c4e38
+Contrast Rule: If the background is #ffb600, then use #1c4e38 for text to maintain readability.
+Responsiveness: UI elements must adapt to dynamic content (e.g., number of tables can vary).
+Typography & Buttons: Clear, bold labels for visibility; rounded buttons and smooth animations preferred.
+
+As i used in the table grid, status header and sidebar settings dialog compoments. 
+
+please follow the same color theme and make a new page admin-panel1.tsx and {host}/admin1
+which has the following requirements from the ui.
+a  sticky side bar on the right side which has the follwoing buttons ReBuild Map, Add a delivery point , Set as charging pile, recycle point location, Exit Deployment which redirect to {host}.
+background color button color you can take reference from the compoments.
+and rest screen part will have the canvas to show the map-display.tsx.   
+
+
+these all point will the current robot pose x,y,theta and that it will set to respective delviery points , production point, recycleing point, charing point.
+production , charging , recycleing these all point is only can be one, delivery point can be many. 
+when the user click on the add delivery point we need to add the point to the waypoint list, 
+post call /api/v1/robot/waypoints
+with bodies - 
+{ name: "1", type: "delivery", pose: { x: -1.97, y: -0.83, theta: -0.14 } } //delivery point
+{ name: "2", type: "delivery", pose: { x: -2.45, y: -1.20, theta: 0.25 } } //delivery point
+{ name: "3", type: "delivery", pose: { x: -1.50, y: -1.95, theta: 1.57 } } //delivery point
+{ name: "product_point", type: "production", pose: { x: -3.75, y: -0.27, theta: 0.06 } } //product_point
+{ name: "charging_pile", type: "charging", pose: { x: -4.20, y: -1.80, theta: 1.22 } } //charging_pile
+{ name: "recycling_point", type: "recycling", pose: { x: -0.45, y: -2.95, theta: -1.45 } } // recycling_point
+
+in this way will get the current pose data of the robot and will set on the basis of button pressed from ui.
+
+for get api call /api/v1/robot/waypoints we have already did that. 
+
+if the user try to give the same point to table 1 and table 2 also we will display error in the popup window like point already assigned to table 1 
+we need to check it for everypoint like the pose x y z should be unique for everypoint. 
+
+api for getting the current pose of the robot.  GET /api/v1/robot/pose response body - {
+  "x": 0.17706751823425293,
+  "y": 0.010696363635361195,
+  "theta": -0.22772406041622162
+}
+
+while setting the point give the pop up first are you sure to set the current point as {delivery or production ...}point if success give pop up msg with successfully set the target point 
+
+______________________________________
+userstory - 
+
+we have added the buttons on navbar now making it functional
+Waypoint Types & Rules
+You can assign the current robot pose to the following waypoint types:
+
+Production Point: Only one allowed
+Charging Point: Only one allowed
+Recycling Point: Only one allowed
+Delivery Points: Multiple allowed (e.g., Table 1, Table 2, etc.)
+
+Workflow
+
+1. Get current robot pose
+
+   * API: `GET /api/v1/robot/pose`
+   * Example Response:
+     {
+       "x": 0.17706751823425293,
+       "y": 0.010696363635361195,
+       "theta": -0.22772406041622162
+     }
+
+2. Show confirmation popup before setting a point
+   When a user clicks any of the waypoint buttons (e.g., “Add Delivery Point” or “Set Charging Point”), show a popup:
+
+     > Are you sure you want to set the target location as the **\[delivery/production/charging/recycling]** point?
+
+3. Send waypoint creation request
+
+   * API: `POST /api/v1/robot/waypoints`
+   * Request Body Example:
+     {
+       "name": "1",
+       "type": "delivery",
+       "pose": { "x": -1.97, "y": -0.83, "theta": -0.14 }
+     }
+     
+   * For unique types, use predefined names:
+
+     * `"product_point"` for TYPE production
+     * `"charging_pile"` for TYPE charging
+     * `"recycling_point"` for TYPE recycling
+
+4. Validate against existing points
+
+   * Call: `GET /api/v1/robot/waypoints`
+   * Ensure that the `(x, y, theta)` of the new point does **not exactly match** any existing waypoint.
+   * If match found, show error popup:
+
+     > This point is already assigned to Table 1 (or another label).
+
+5. **Show success popup**
+
+   * If the point is successfully set, display:
+
+     > Successfully set the target location as  \[delivery/charging/production/recycling] point.
+
+
+i want one more feature need  to be added 
+userstory US34333222 
+on the map canvas where ever i am clicking if i double click then one popup will come with do you want to make this target point as product_point , charging_pile , delivery_point , recycling_point
+and sets the selected postition on the canvas to the waypoints list as we are doing with taking the current pose of robot like that add this functionality.

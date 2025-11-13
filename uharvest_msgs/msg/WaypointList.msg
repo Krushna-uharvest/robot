@@ -1,0 +1,1 @@
+uharvest_msgs/Waypoint[] waypoints

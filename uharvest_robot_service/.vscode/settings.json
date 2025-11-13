@@ -1,0 +1,14 @@
+{
+    "python.autoComplete.extraPaths": [
+        "/home/krushna-tathe/ros2_ws/install/plotter/lib/python3.12/site-packages",
+        "/home/krushna-tathe/ros2_ws/install/my_camera/lib/python3.12/site-packages",
+        "/opt/ros/rolling/lib/python3.8/site-packages",
+        "/opt/ros/rolling/lib/python3.12/site-packages"
+    ],
+    "python.analysis.extraPaths": [
+        "/home/krushna-tathe/ros2_ws/install/plotter/lib/python3.12/site-packages",
+        "/home/krushna-tathe/ros2_ws/install/my_camera/lib/python3.12/site-packages",
+        "/opt/ros/rolling/lib/python3.8/site-packages",
+        "/opt/ros/rolling/lib/python3.12/site-packages"
+    ]
+}
